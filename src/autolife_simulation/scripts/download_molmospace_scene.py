@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import os
 import re
@@ -175,10 +176,13 @@ def main() -> int:
     try:
         from molmospaces_resources import HFRemoteStorage, ResourceManager
         from molmospaces_resources.behaviors import InstallMode
+        # HFRemoteStorage loads this lazily; catch missing or incompatible
+        # Arrow/NumPy dependencies before downloading any scene metadata.
+        importlib.import_module("datasets")
     except ImportError as exc:
         raise RuntimeError(
-            "molmospaces-resources is required. Install it with: "
-            "python3 -m pip install molmospaces-resources==0.0.1b4"
+            "MolmoSpaces download dependencies could not be imported. Repair them with:\n"
+            f"  python3 -m pip install --requirement {WORKSPACE_ROOT / 'requirements/autolife_sim.txt'}"
         ) from exc
 
     scene_config = config["scene"]

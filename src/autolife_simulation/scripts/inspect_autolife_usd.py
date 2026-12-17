@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inspect the Autolife USD before using it in an Isaac Sim or OmniGibson stage.
+"""Inspect the Autolife USD before using it in an Isaac Sim stage.
 
 Run this with Isaac Sim's Python, for example:
 

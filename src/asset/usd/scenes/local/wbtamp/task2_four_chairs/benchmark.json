@@ -1,0 +1,376 @@
+{
+  "name": "task2_four_chairs",
+  "title": "Retrieve a cube through movable chairs",
+  "bounds": [
+    -3.5,
+    3.5,
+    -3.4,
+    3.4
+  ],
+  "initial_base": [
+    -2.6,
+    -2.5,
+    1.5707963267948966
+  ],
+  "static": [
+    {
+      "box": {
+        "name": "wall_left",
+        "center": [
+          -3.56,
+          0.0,
+          1.25
+        ],
+        "size": [
+          0.12,
+          7.04,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "wall_right",
+        "center": [
+          3.56,
+          0.0,
+          1.25
+        ],
+        "size": [
+          0.12,
+          7.04,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "wall_back",
+        "center": [
+          0.0,
+          3.46,
+          1.25
+        ],
+        "size": [
+          7.0,
+          0.12,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "wall_front",
+        "center": [
+          0.0,
+          -3.46,
+          1.25
+        ],
+        "size": [
+          7.0,
+          0.12,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "fixed_table",
+        "center": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "size": [
+          1.9,
+          4.0,
+          0.85
+        ],
+        "shape": "asset:dining_y",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.52,
+        0.31,
+        0.16
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    }
+  ],
+  "movable": [
+    {
+      "box": {
+        "name": "chair1",
+        "center": [
+          -1.43,
+          -1.095,
+          0.4275
+        ],
+        "size": [
+          0.54,
+          0.558,
+          0.855
+        ],
+        "shape": "asset:chair",
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ]
+      },
+      "color": [
+        0.12,
+        0.31,
+        0.52
+      ],
+      "graspable": false,
+      "pushable": true,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "chair2",
+        "center": [
+          -1.43,
+          -0.365,
+          0.4275
+        ],
+        "size": [
+          0.54,
+          0.558,
+          0.855
+        ],
+        "shape": "asset:chair",
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ]
+      },
+      "color": [
+        0.12,
+        0.31,
+        0.52
+      ],
+      "graspable": false,
+      "pushable": true,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "chair3",
+        "center": [
+          -1.43,
+          0.365,
+          0.4275
+        ],
+        "size": [
+          0.54,
+          0.558,
+          0.855
+        ],
+        "shape": "asset:chair",
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ]
+      },
+      "color": [
+        0.12,
+        0.31,
+        0.52
+      ],
+      "graspable": false,
+      "pushable": true,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "chair4",
+        "center": [
+          -1.43,
+          1.095,
+          0.4275
+        ],
+        "size": [
+          0.54,
+          0.558,
+          0.855
+        ],
+        "shape": "asset:chair",
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ]
+      },
+      "color": [
+        0.12,
+        0.31,
+        0.52
+      ],
+      "graspable": false,
+      "pushable": true,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "cube",
+        "center": [
+          -0.9,
+          -0.69,
+          0.025
+        ],
+        "size": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.86,
+        0.27,
+        0.09
+      ],
+      "graspable": true,
+      "pushable": false,
+      "tool": false,
+      "mass": 0.1,
+      "visual": "components"
+    }
+  ],
+  "regions": [
+    {
+      "name": "tabletop",
+      "center": [
+        0.0,
+        0.0,
+        0.85
+      ],
+      "size": [
+        1.7,
+        3.8
+      ],
+      "container": null,
+      "containment": "footprint",
+      "shape": "rectangle"
+    }
+  ],
+  "goals": [
+    [
+      "cube",
+      "tabletop"
+    ]
+  ],
+  "expected": [
+    [
+      "push",
+      "chair1"
+    ],
+    [
+      "push",
+      "chair2"
+    ],
+    [
+      "pick",
+      "cube"
+    ],
+    [
+      "place",
+      "cube"
+    ]
+  ],
+  "doors": [],
+  "notes": "Four parallel chairs form one row along the left of the fixed table, all facing it, with 13 cm gaps and 12 cm between the chair row and table. The floor cube sits under the table behind the lower pair, 11 cm nearer the table edge for a reachable grasp.",
+  "max_push": 1.1,
+  "clearance": 0.01,
+  "initial_ankle": 0.0,
+  "max_pushes_per_object": 1
+}

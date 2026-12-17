@@ -1,0 +1,384 @@
+{
+  "name": "task3_tool_sweep",
+  "title": "Use a stick to sweep a deeply occluded cube out",
+  "bounds": [
+    -2.45,
+    2.4,
+    -3.4,
+    3.4
+  ],
+  "initial_base": [
+    -1.6,
+    -2.85,
+    1.5707963267948966
+  ],
+  "static": [
+    {
+      "box": {
+        "name": "wall_left",
+        "center": [
+          -2.5100000000000002,
+          0.0,
+          1.25
+        ],
+        "size": [
+          0.12,
+          7.04,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "wall_right",
+        "center": [
+          2.46,
+          0.0,
+          1.25
+        ],
+        "size": [
+          0.12,
+          7.04,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "wall_back",
+        "center": [
+          -0.025000000000000133,
+          3.46,
+          1.25
+        ],
+        "size": [
+          4.85,
+          0.12,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "wall_front",
+        "center": [
+          -0.025000000000000133,
+          -3.46,
+          1.25
+        ],
+        "size": [
+          4.85,
+          0.12,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "fixed_table",
+        "center": [
+          0.0,
+          0.0,
+          0.425
+        ],
+        "size": [
+          1.9,
+          4.0,
+          0.85
+        ],
+        "shape": "asset:dining_y",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.52,
+        0.31,
+        0.16
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    }
+  ],
+  "movable": [
+    {
+      "box": {
+        "name": "chair1",
+        "center": [
+          -1.62,
+          -1.1,
+          0.4275
+        ],
+        "size": [
+          0.54,
+          0.558,
+          0.855
+        ],
+        "shape": "asset:chair",
+        "rotation": [
+          0.0,
+          0.0,
+          2.356194490192345
+        ]
+      },
+      "color": [
+        0.12,
+        0.31,
+        0.52
+      ],
+      "graspable": false,
+      "pushable": true,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "chair2",
+        "center": [
+          -1.5,
+          1.1,
+          0.4275
+        ],
+        "size": [
+          0.54,
+          0.558,
+          0.855
+        ],
+        "shape": "asset:chair",
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ]
+      },
+      "color": [
+        0.12,
+        0.31,
+        0.52
+      ],
+      "graspable": false,
+      "pushable": true,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "chair3",
+        "center": [
+          -1.5,
+          2.1,
+          0.4275
+        ],
+        "size": [
+          0.54,
+          0.558,
+          0.855
+        ],
+        "shape": "asset:chair",
+        "rotation": [
+          0.0,
+          0.0,
+          1.5707963267948966
+        ]
+      },
+      "color": [
+        0.12,
+        0.31,
+        0.52
+      ],
+      "graspable": false,
+      "pushable": true,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "stick",
+        "center": [
+          -0.66,
+          -0.4,
+          0.861
+        ],
+        "size": [
+          0.5,
+          0.022,
+          0.022
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.79,
+        0.57,
+        0.19
+      ],
+      "graspable": true,
+      "pushable": false,
+      "tool": true,
+      "mass": 0.2,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "cube",
+        "center": [
+          -0.28,
+          -0.15,
+          0.025
+        ],
+        "size": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.86,
+        0.27,
+        0.09
+      ],
+      "graspable": true,
+      "pushable": true,
+      "tool": false,
+      "mass": 0.1,
+      "visual": "components"
+    }
+  ],
+  "regions": [
+    {
+      "name": "tabletop",
+      "center": [
+        0.0,
+        0.0,
+        0.85
+      ],
+      "size": [
+        1.7,
+        3.8
+      ],
+      "container": null,
+      "containment": "footprint",
+      "shape": "rectangle"
+    }
+  ],
+  "goals": [
+    [
+      "cube",
+      "tabletop"
+    ]
+  ],
+  "expected": [
+    [
+      "push",
+      "chair1"
+    ],
+    [
+      "pick",
+      "stick"
+    ],
+    [
+      "sweep",
+      "cube"
+    ],
+    [
+      "place",
+      "stick"
+    ],
+    [
+      "pick",
+      "cube"
+    ],
+    [
+      "place",
+      "cube"
+    ]
+  ],
+  "doors": [],
+  "notes": "Three chairs are on the left of the fixed table. The horizontal sweep is exactly perpendicular to the stick. One hand: put the tool down before picking the cube; the whole tabletop is available for tool placement.",
+  "max_push": 0.8,
+  "clearance": 0.01,
+  "initial_ankle": 0.0,
+  "max_pushes_per_object": 1
+}

@@ -3,7 +3,7 @@
 <package format="3">
   <name>autolife_simulation</name>
   <version>0.0.0</version>
-  <description>Isaac Sim and OmniGibson integration for loading BEHAVIOR-1K scenes with the Autolife robot.</description>
+  <description>Isaac Sim integration for loading MolmoSpaces and local USD scenes with the Autolife robot.</description>
   <maintainer email="jiaxuan0lin0@gmail.com">JiaxuanLin</maintainer>
   <license>Apache-2.0</license>
 

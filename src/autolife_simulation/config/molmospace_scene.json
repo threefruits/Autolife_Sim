@@ -19,6 +19,7 @@
     "lightwheel_microwave": false
   },
   "scene_content": {
+    "disable_ceiling": true,
     "disable_objaverse_objects": true
   },
   "robot_spawn": {

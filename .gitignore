@@ -7,3 +7,5 @@ __pycache__/
 *.pyc
 *.bak_*
 src/asset/usd/molmospaces/
+src/asset/usd/scenes/local/rls/
+src/asset/usd/scenes/local/rls2/

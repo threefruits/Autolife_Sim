@@ -1,8 +1,8 @@
 # autolife_simulation
 
 `autolife_simulation` connects the Autolife USD robot and Isaac Sim to the ROS
-2 packages in this repository. It supports direct USD loading and OmniGibson
-through a single launcher.
+2 packages in this repository. It loads MolmoSpaces and local USD scenes
+directly in Isaac Sim through a single launcher.
 
 For complete installation and system startup instructions, see the repository
 [README](../../README.md).
@@ -21,19 +21,26 @@ does not need to be installed at a fixed absolute path.
 
 ## Scene Selection
 
-Set `--scene-model` to one of the following values:
+MolmoSpaces is the default. Set `--scene-model` to one of the following values:
 
 | Value | Source |
 | --- | --- |
 | `molmospace_scene` | MolmoSpaces configuration in `config/molmospace_scene.json` |
 | `desk` | Local configuration in `config/desk.json` |
-| `Wainscott_0_int` or another model name | BEHAVIOR-1K through OmniGibson |
+| `rls` | Gazebo RLS scan import, configured in `config/rls.json` |
+| `rls2` | Original RLS scans with openable fridge and microwave, configured in `config/rls2.json` |
 
 Before using `molmospace_scene` for the first time, install its assets:
 
 ```bash
 python src/autolife_simulation/scripts/download_molmospace_scene.py
 ```
+
+The MolmoSpaces ceiling is disabled at startup for an open overhead view. To
+restore it, set `scene_content.disable_ceiling` to `false` in
+`config/molmospace_scene.json` and restart the simulator. This setting removes
+the ceiling from rendering and physics for the current run; downloaded USD
+assets remain unchanged.
 
 Use another model by changing only the launcher argument:
 
@@ -56,6 +63,30 @@ The launcher adds these prims to the selected scene:
 Robot drive values and sensor definitions are copied from repository assets at
 startup. Source robot, sensor, and scene USD files are not modified.
 
+The robot description and both exported USD articulations use the current
+Autolife-Planning convention: `Joint_Left_Wrist_Upper` rotates about local
+negative Z, and `Joint_Waist_Pitch` is limited to `[-2.0, 2.0]` radians. The
+planning bridge passes these joint values directly without a sign conversion.
+The active planning reference is
+`autolife_planning/resources/robot/autolife/autolife.urdf` in the planning
+checkout; its top-level `resources` copy can contain older limits.
+
+The forehead camera mount in `src/asset/usd/world.usd` aligns the RGB optical
+center with `Link_Camera_Head_Forehead`. Its view follows the URDF link's +Z
+axis, with +Y as image up. See the
+[sensor frame conventions](../autolife_sensors/README.md#frame-ids).
+
+The kinematic regression checks compare signed USD joint motion, limits,
+Xacro definitions, and the mounted camera against the URDF. With USD Python
+bindings available, run:
+
+```bash
+python -m unittest discover -s src/autolife_simulation/test -p test_robot_kinematics.py
+```
+
+If `AUTOLIFE_PLANNING_ROOT` is set, or a sibling `Autolife-Planning` checkout
+exists, these checks also compare its packaged URDF with this repository.
+
 ## ROS 2 Interfaces
 
 The joint bridge publishes `/joint_states` and subscribes to
@@ -72,6 +103,10 @@ ROS 2:     source /opt/ros/jazzy/setup.bash && source install/setup.bash
 
 The simulator uses Python 3.11, while system ROS 2 Jazzy uses Python 3.12.
 Communication between the two terminals uses DDS.
+
+For the RLS scenes, run `scripts/build_rls_scenes.sh` once after activating the
+simulator environment. See [RLS.md](RLS.md) for the source path, appliance
+replacement bounds, interaction, and physics checks.
 
 ## Common Options
 

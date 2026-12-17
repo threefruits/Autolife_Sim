@@ -1,0 +1,59 @@
+{
+  "scene_model": "recoursePDF2",
+  "asset_root": "src/asset/usd",
+  "scene": {
+    "source": "local",
+    "version": "local",
+    "directory": "wbtamp/recoursePDF/task2_box_plate",
+    "entrypoint": "scene.usda"
+  },
+  "additional_assets": {
+    "lightwheel_microwave": false
+  },
+  "robot_spawn": {
+    "position": [
+      1.21,
+      -0.65,
+      0.0
+    ],
+    "orientation_wxyz": [
+      0.5233659512516495,
+      0.0,
+      0.0,
+      0.852108021949363
+    ],
+    "joint_positions": {
+      "Joint_Ankle": 0.5,
+      "Joint_Knee": 1.0,
+      "Joint_Waist_Pitch": 0.5,
+      "Joint_Waist_Yaw": 0.0,
+      "Joint_Left_Shoulder_Inner": 0.7,
+      "Joint_Left_Shoulder_Outer": 0.0,
+      "Joint_Left_UpperArm": 0.0,
+      "Joint_Left_Elbow": 2.31,
+      "Joint_Left_Forearm": 0.0,
+      "Joint_Left_Wrist_Upper": 0.0,
+      "Joint_Left_Wrist_Lower": 0.0,
+      "Joint_Neck_Roll": 0.0,
+      "Joint_Neck_Pitch": 0.0,
+      "Joint_Neck_Yaw": 0.0,
+      "Joint_Right_Shoulder_Inner": -0.7,
+      "Joint_Right_Shoulder_Outer": 0.0,
+      "Joint_Right_UpperArm": 0.0,
+      "Joint_Right_Elbow": -2.31,
+      "Joint_Right_Forearm": 0.0,
+      "Joint_Right_Wrist_Upper": 0.0,
+      "Joint_Right_Wrist_Lower": 0.0
+    }
+  },
+  "physics": {
+    "physics_frequency_hz": 120,
+    "rendering_frequency_hz": 30,
+    "gpu_total_aggregate_pairs_capacity": 4096,
+    "gpu_found_lost_aggregate_pairs_capacity": 4096
+  },
+  "interaction": {
+    "enable_physx_ui": true,
+    "mouse_picking_force": 3.0
+  }
+}

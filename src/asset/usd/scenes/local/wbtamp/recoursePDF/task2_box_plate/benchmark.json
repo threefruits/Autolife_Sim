@@ -1,0 +1,522 @@
+{
+  "name": "task2_box_plate",
+  "title": "Place through an open-front box",
+  "bounds": [
+    -2.4,
+    2.4,
+    -2.2,
+    2.1
+  ],
+  "initial_base": [
+    1.21,
+    -0.65,
+    2.04
+  ],
+  "static": [
+    {
+      "box": {
+        "name": "wall_left",
+        "center": [
+          -2.46,
+          -0.050000000000000044,
+          1.25
+        ],
+        "size": [
+          0.12,
+          4.540000000000001,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "wall_right",
+        "center": [
+          2.46,
+          -0.050000000000000044,
+          1.25
+        ],
+        "size": [
+          0.12,
+          4.540000000000001,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "wall_back",
+        "center": [
+          0.0,
+          2.16,
+          1.25
+        ],
+        "size": [
+          4.8,
+          0.12,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "wall_front",
+        "center": [
+          0.0,
+          -2.2600000000000002,
+          1.25
+        ],
+        "size": [
+          4.8,
+          0.12,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "counter",
+        "center": [
+          0.0,
+          0.96,
+          0.36
+        ],
+        "size": [
+          2.35,
+          0.74,
+          0.72
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.68,
+        0.69,
+        0.67
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "counter_return",
+        "center": [
+          -0.735,
+          0.255,
+          0.36
+        ],
+        "size": [
+          0.88,
+          0.67,
+          0.72
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.68,
+        0.69,
+        0.67
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "box_back",
+        "center": [
+          0.32,
+          1.1,
+          0.91
+        ],
+        "size": [
+          0.64,
+          0.026,
+          0.38
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.52,
+        0.31,
+        0.16
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "box_left",
+        "center": [
+          0.01,
+          0.88,
+          0.91
+        ],
+        "size": [
+          0.025,
+          0.46,
+          0.38
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.52,
+        0.31,
+        0.16
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "box_right",
+        "center": [
+          0.63,
+          0.825,
+          0.91
+        ],
+        "size": [
+          0.025,
+          0.57,
+          0.38
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.52,
+        0.31,
+        0.16
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "box_right_valance",
+        "center": [
+          0.63,
+          0.755,
+          1.145
+        ],
+        "size": [
+          0.025,
+          0.71,
+          0.35
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.52,
+        0.31,
+        0.16
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "box_roof",
+        "center": [
+          0.32,
+          0.88,
+          1.115
+        ],
+        "size": [
+          0.65,
+          0.46,
+          0.03
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.52,
+        0.31,
+        0.16
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    }
+  ],
+  "movable": [
+    {
+      "box": {
+        "name": "chair",
+        "center": [
+          0.38,
+          -0.035,
+          0.29
+        ],
+        "size": [
+          0.79,
+          0.48,
+          0.58
+        ],
+        "shape": "asset:chair",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.12,
+        0.31,
+        0.52
+      ],
+      "graspable": false,
+      "pushable": true,
+      "tool": false,
+      "mass": 4.0,
+      "visual": "components",
+      "wrist_push_while_carrying": true,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "cube",
+        "center": [
+          1.138,
+          0.626,
+          0.7535
+        ],
+        "size": [
+          0.067,
+          0.067,
+          0.067
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.85,
+        0.17,
+        0.08
+      ],
+      "graspable": true,
+      "pushable": false,
+      "tool": false,
+      "mass": 0.08,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "plate",
+        "center": [
+          0.32,
+          0.81,
+          0.729
+        ],
+        "size": [
+          0.17,
+          0.17,
+          0.018
+        ],
+        "shape": "asset:ceramic_plate",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.92,
+        0.92,
+        0.88
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 0.25,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    }
+  ],
+  "regions": [
+    {
+      "name": "plate_interior",
+      "center": [
+        0.32,
+        0.81,
+        0.726
+      ],
+      "size": [
+        0.1292,
+        0.1292
+      ],
+      "container": null,
+      "containment": "footprint",
+      "shape": "disk",
+      "body": "plate",
+      "surface_offset_z": -0.003
+    }
+  ],
+  "goals": [
+    [
+      "cube",
+      "plate_interior"
+    ]
+  ],
+  "expected": [],
+  "doors": [],
+  "notes": "",
+  "max_push": 0.8,
+  "clearance": 0.01,
+  "initial_ankle": 0.5,
+  "max_pushes_per_object": 1,
+  "uniform_obstacle_clearance": false,
+  "robot_env_clearance": null,
+  "contact_keypose_clearance": null,
+  "variable_sweep_contact": false,
+  "indexed_static_field": true,
+  "evaluate_push_endpoint_risk": true,
+  "release_height": 0.0,
+  "spawn_base_from_scene": true,
+  "goal_predicate_recourse": true
+}

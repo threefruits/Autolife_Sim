@@ -1,0 +1,650 @@
+#usda 1.0
+(
+    defaultPrim = "World"
+    doc = "Autolife WBTAMP: Place through an open-front box"
+    metersPerUnit = 1
+    upAxis = "Z"
+)
+
+def Xform "World"
+{
+    def PhysicsScene "Physics"
+    {
+        vector3f physics:gravityDirection = (0, 0, -1)
+        float physics:gravityMagnitude = 9.81
+    }
+
+    def Cube "Floor" (
+        prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+    )
+    {
+        rel material:binding = </World/Materials/color_127_114_94>
+        color3f[] primvars:displayColor = [(0.5, 0.45, 0.37)]
+        double size = 1
+        float3 xformOp:scale = (5.1, 4.6, 0.12)
+        matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, -0.050000000000000044, -0.06, 1) )
+        uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+    }
+
+    def "Materials"
+    {
+        def Material "color_127_114_94"
+        {
+            token outputs:surface.connect = </World/Materials/color_127_114_94/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.5, 0.45, 0.37)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.55
+                token outputs:surface
+            }
+        }
+
+        def Material "color_198_193_175"
+        {
+            token outputs:surface.connect = </World/Materials/color_198_193_175/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.78, 0.76, 0.69)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.55
+                token outputs:surface
+            }
+        }
+
+        def Material "color_173_175_170"
+        {
+            token outputs:surface.connect = </World/Materials/color_173_175_170/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.68, 0.69, 0.67)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.55
+                token outputs:surface
+            }
+        }
+
+        def Material "color_132_79_40"
+        {
+            token outputs:surface.connect = </World/Materials/color_132_79_40/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.52, 0.31, 0.16)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.55
+                token outputs:surface
+            }
+        }
+
+        def Material "color_102_102_102"
+        {
+            token outputs:surface.connect = </World/Materials/color_102_102_102/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.4, 0.4, 0.4)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.55
+                token outputs:surface
+            }
+        }
+
+        def Material "color_216_43_20"
+        {
+            token outputs:surface.connect = </World/Materials/color_216_43_20/Surface.outputs:surface>
+
+            def Shader "Surface"
+            {
+                uniform token info:id = "UsdPreviewSurface"
+                color3f inputs:diffuseColor = (0.85, 0.17, 0.08)
+                float inputs:metallic = 0
+                float inputs:roughness = 0.55
+                token outputs:surface
+            }
+        }
+    }
+
+    def "Static"
+    {
+        def Xform "wall_left"
+        {
+            def Cube "part0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/color_198_193_175>
+                color3f[] primvars:displayColor = [(0.78, 0.76, 0.69)]
+                double size = 1
+                float3 xformOp:scale = (0.12, 4.54, 2.5)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-2.46, -0.050000000000000044, 1.25, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+            }
+        }
+
+        def Xform "wall_right"
+        {
+            def Cube "part0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/color_198_193_175>
+                color3f[] primvars:displayColor = [(0.78, 0.76, 0.69)]
+                double size = 1
+                float3 xformOp:scale = (0.12, 4.54, 2.5)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (2.46, -0.050000000000000044, 1.25, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+            }
+        }
+
+        def Xform "wall_back"
+        {
+            def Cube "part0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/color_198_193_175>
+                color3f[] primvars:displayColor = [(0.78, 0.76, 0.69)]
+                double size = 1
+                float3 xformOp:scale = (4.8, 0.12, 2.5)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 2.16, 1.25, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+            }
+        }
+
+        def Xform "wall_front"
+        {
+            def Cube "part0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/color_198_193_175>
+                color3f[] primvars:displayColor = [(0.78, 0.76, 0.69)]
+                double size = 1
+                float3 xformOp:scale = (4.8, 0.12, 2.5)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, -2.2600000000000002, 1.25, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+            }
+        }
+
+        def Xform "counter"
+        {
+            def Cube "part0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/color_173_175_170>
+                color3f[] primvars:displayColor = [(0.68, 0.69, 0.67)]
+                double size = 1
+                float3 xformOp:scale = (2.35, 0.74, 0.72)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0.96, 0.36, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+            }
+        }
+
+        def Xform "box_back"
+        {
+            def Cube "part0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/color_132_79_40>
+                color3f[] primvars:displayColor = [(0.52, 0.31, 0.16)]
+                double size = 1
+                float3 xformOp:scale = (0.64, 0.026, 0.38)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.32, 1.1, 0.91, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+            }
+        }
+
+        def Xform "box_left"
+        {
+            def Cube "part0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/color_132_79_40>
+                color3f[] primvars:displayColor = [(0.52, 0.31, 0.16)]
+                double size = 1
+                float3 xformOp:scale = (0.025, 0.46, 0.38)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.01, 0.88, 0.91, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+            }
+        }
+
+        def Xform "box_right"
+        {
+            def Cube "part0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/color_132_79_40>
+                color3f[] primvars:displayColor = [(0.52, 0.31, 0.16)]
+                double size = 1
+                float3 xformOp:scale = (0.025, 0.57, 0.38)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.63, 0.825, 0.91, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+            }
+        }
+
+        def Xform "box_roof"
+        {
+            def Cube "part0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/color_132_79_40>
+                color3f[] primvars:displayColor = [(0.52, 0.31, 0.16)]
+                double size = 1
+                float3 xformOp:scale = (0.65, 0.46, 0.03)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.32, 0.88, 1.115, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+            }
+        }
+    }
+
+    def "Movable"
+    {
+        def Xform "chair" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            float physics:mass = 4
+            custom bool wbtamp:graspable = 0
+            custom bool wbtamp:movable = 1
+            custom bool wbtamp:pushable = 1
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.38, 0.11, 0.29, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            def Xform "Visual"
+            {
+                float3 xformOp:scale = (0.79, 0.48, 0.58)
+                uniform token[] xformOpOrder = ["xformOp:scale"]
+
+                def "Asset" (
+                    prepend references = @/home/anxing/work/Autolife_Sim/src/asset/usd/benchmarks/real/chair.usdc@
+                )
+                {
+                }
+            }
+
+            def "Colliders"
+            {
+                def Cube "part0" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.6759813, 0.37078482, 0.0908251)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.015562154949199476, -0.017210204195151065, -0.024005494230430136, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part1" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.63500965, 0.15199229, 0.3521931)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.015562154949199476, 0.16400385438820084, 0.11390346123786112, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part2" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.16165467, 0.08863794, 0.2517798)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.31417266572513486, -0.1956810213862381, -0.1624444110756666, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part3" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.20213644, 0.088637955, 0.25033954)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.2939317798703859, -0.1956810213862382, -0.16249122974945807, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part4" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.16165465, 0.101212546, 0.25067222)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.3141726657251349, 0.14129954221755245, -0.16330145290979378, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part5" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.19247088, 0.084971316, 0.25124735)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.2936600260617354, 0.13800817780564711, -0.164376331628923, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+            }
+        }
+
+        def Xform "cube" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            float physics:mass = 0.08
+            custom bool wbtamp:graspable = 1
+            custom bool wbtamp:movable = 1
+            custom bool wbtamp:pushable = 0
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (1.138, 0.626, 0.7535, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            def Cube "part0" (
+                prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+            )
+            {
+                rel material:binding = </World/Materials/color_216_43_20>
+                color3f[] primvars:displayColor = [(0.85, 0.17, 0.08)]
+                double size = 1
+                float3 xformOp:scale = (0.067, 0.067, 0.067)
+                matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, 0, 1) )
+                uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+            }
+        }
+
+        def Xform "plate" (
+            prepend apiSchemas = ["PhysicsRigidBodyAPI", "PhysicsMassAPI"]
+        )
+        {
+            float physics:mass = 0.25
+            custom bool wbtamp:graspable = 0
+            custom bool wbtamp:movable = 1
+            custom bool wbtamp:pushable = 0
+            matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.32, 0.81, 0.729, 1) )
+            uniform token[] xformOpOrder = ["xformOp:transform"]
+
+            def Xform "Visual"
+            {
+                float3 xformOp:scale = (0.17, 0.17, 0.018)
+                uniform token[] xformOpOrder = ["xformOp:scale"]
+
+                def "Asset" (
+                    prepend references = @/home/anxing/work/Autolife_Sim/src/asset/usd/benchmarks/real/ceramic_plate.usdc@
+                )
+                {
+                }
+            }
+
+            def "Colliders"
+            {
+                def Cube "part0" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.16999999, 0.16999999, 0.006)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0, -0.005999999999999999, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part1" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.02479385, 0.03252809, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.07260307188267257, 0.01626404522924122, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part2" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.03244997, 0.035165872, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.0623047736096221, 0.04252113834868587, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part3" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.035165872, 0.03244997, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.04252113834868588, 0.0623047736096221, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part4" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.03252809, 0.02479385, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.016264045229241228, 0.07260307188267257, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part5" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.03252809, 0.02479385, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.01626404522924122, 0.07260307188267257, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part6" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.035165872, 0.03244997, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.04252113834868587, 0.0623047736096221, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part7" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.03244997, 0.035165872, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.0623047736096221, 0.04252113834868588, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part8" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.02479385, 0.03252809, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.07260307188267257, 0.01626404522924123, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part9" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.02479385, 0.03252809, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.07260307188267257, -0.016264045229241214, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part10" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.03244997, 0.035165872, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.062304773609622104, -0.04252113834868587, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part11" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.035165872, 0.03244997, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.04252113834868591, -0.06230477360962208, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part12" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.03252809, 0.02479385, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (-0.016264045229241252, -0.07260307188267255, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part13" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.03252809, 0.02479385, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.016264045229241225, -0.07260307188267255, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part14" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.035165872, 0.03244997, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.04252113834868588, -0.0623047736096221, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part15" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.03244997, 0.035165872, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.06230477360962208, -0.04252113834868592, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+
+                def Cube "part16" (
+                    prepend apiSchemas = ["MaterialBindingAPI", "PhysicsCollisionAPI"]
+                )
+                {
+                    rel material:binding = </World/Materials/color_102_102_102>
+                    color3f[] primvars:displayColor = [(0.4, 0.4, 0.4)]
+                    uniform token purpose = "guide"
+                    double size = 1
+                    float3 xformOp:scale = (0.02479385, 0.03252809, 0.018)
+                    matrix4d xformOp:transform = ( (1, 0, 0, 0), (0, 1, 0, 0), (0, 0, 1, 0), (0.07260307188267255, -0.016264045229241256, 0, 1) )
+                    uniform token[] xformOpOrder = ["xformOp:transform", "xformOp:scale"]
+                }
+            }
+        }
+    }
+
+    def "Lighting"
+    {
+        def DomeLight "Dome"
+        {
+            float inputs:intensity = 800
+        }
+
+        def DistantLight "Sun"
+        {
+            float inputs:angle = 0.8
+            float inputs:intensity = 1700
+            float3 xformOp:rotateXYZ = (-25, -30, -20)
+            uniform token[] xformOpOrder = ["xformOp:rotateXYZ"]
+        }
+    }
+}
+

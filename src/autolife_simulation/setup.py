@@ -15,7 +15,7 @@ setup(
     zip_safe=True,
     maintainer='JiaxuanLin',
     maintainer_email='jiaxuan0lin0@gmail.com',
-    description='Isaac Sim and OmniGibson integration for loading BEHAVIOR-1K scenes with the Autolife robot.',
+    description='Isaac Sim integration for loading MolmoSpaces and local USD scenes with the Autolife robot.',
     license='Apache-2.0',
     extras_require={
         'test': [

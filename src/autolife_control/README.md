@@ -1,6 +1,6 @@
 # autolife_control
 
-ROS 2 control nodes for the Autolife Isaac Sim / OmniGibson simulation setup.
+ROS 2 control nodes for the Autolife Isaac Sim simulation setup.
 
 This package converts ROS 2 command interfaces into Autolife joint targets and
 publishes a single command stream for the simulator-side articulation adapter.

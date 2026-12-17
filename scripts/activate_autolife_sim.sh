@@ -24,9 +24,6 @@ conda activate "$environment_name" || return 1
 
 export AUTOLIFE_SIM_ROOT="$repository_root"
 export AUTOLIFE_MOLMOSPACE_CACHE="${AUTOLIFE_MOLMOSPACE_CACHE:-$repository_root/.cache/molmospaces}"
-if [[ -d "$repository_root/.deps/BEHAVIOR-1K" ]]; then
-    export AUTOLIFE_BEHAVIOR_ROOT="${AUTOLIFE_BEHAVIOR_ROOT:-$repository_root/.deps/BEHAVIOR-1K}"
-fi
 
 # Isaac Sim uses Python 3.11; system ROS 2 Jazzy uses Python 3.12. Keep the
 # system Python path out of Kit and use Isaac Sim's bundled ROS bridge.
@@ -51,5 +48,5 @@ case ":${LD_LIBRARY_PATH:-}:" in
     *) export LD_LIBRARY_PATH="$bridge_lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}" ;;
 esac
 
-echo "Activated autolife_sim (Python 3.11, Isaac Sim, OmniGibson, MolmoSpaces)."
+echo "Activated $environment_name (Python 3.11, Isaac Sim, MolmoSpaces)."
 echo "Repository root: $AUTOLIFE_SIM_ROOT"

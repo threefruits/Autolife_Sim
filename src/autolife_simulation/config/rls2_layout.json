@@ -1,0 +1,149 @@
+{
+  "units": "metres",
+  "coordinates": "Original Gazebo world frame, Z up; no recentering",
+  "source_commit": "fe000332a974bc0dfaeb92f383f358a6beac0efb",
+  "measurement_note": "Preserve all source scans and lighting. Only fridge and microwave geometry and collisions are replaced. Appliance envelopes and cutout bounds are fitted to the scans.",
+  "assets": [
+    {
+      "name": "Fridge",
+      "asset": "Fridge_25",
+      "bounds": [
+        [
+          -5.19,
+          -3.36,
+          0.015
+        ],
+        [
+          -4.44,
+          -2.73,
+          2.02
+        ]
+      ],
+      "rotation": [
+        90,
+        0,
+        180
+      ],
+      "articulated": true,
+      "placement_note": "Original fridge bay; pulled forward 17 cm to clear the scanned cabinet frame when opening. Surrounding scans are retained.",
+      "handle": {
+        "grip_length": 0.8,
+        "radius": 0.014,
+        "clearance": 0.065,
+        "edge_inset": 0.075,
+        "height": 1.15
+      }
+    },
+    {
+      "name": "Microwave",
+      "asset": "Microwave_9",
+      "bounds": [
+        [
+          -3.29,
+          -3.44,
+          0.905
+        ],
+        [
+          -2.79,
+          -3.04,
+          1.205
+        ]
+      ],
+      "rotation": [
+        90,
+        0,
+        180
+      ],
+      "articulated": true,
+      "handle": {
+        "grip_length": 0.15,
+        "radius": 0.009,
+        "clearance": 0.04,
+        "edge_inset": 0.035,
+        "height": 1.075
+      }
+    }
+  ],
+  "scan_cutouts": [
+    {
+      "name": "Fridge",
+      "source_model": "open_kitchen",
+      "bounds": [
+        [
+          -5.22,
+          -3.65,
+          -0.025
+        ],
+        [
+          -4.405,
+          -2.65,
+          2.065
+        ]
+      ]
+    },
+    {
+      "name": "Microwave",
+      "source_model": "open_kitchen",
+      "bounds": [
+        [
+          -3.33,
+          -3.57,
+          0.9
+        ],
+        [
+          -2.755,
+          -2.7,
+          1.235
+        ]
+      ]
+    }
+  ],
+  "asset_archives": [
+    "thor_Fridge_25.tar.zst",
+    "thor_Microwave_9.tar.zst"
+  ],
+  "scan_repairs": [
+    {
+      "name": "FridgeBayBacking",
+      "bounds": [
+        [
+          -5.22,
+          -3.63,
+          -0.02
+        ],
+        [
+          -4.405,
+          -3.61,
+          2.065
+        ]
+      ],
+      "color": [
+        0.035,
+        0.035,
+        0.03
+      ],
+      "reason": "The scan has no surfaces behind the original fridge; close only that exposed appliance cutout."
+    },
+    {
+      "name": "MicrowaveCounterPatch",
+      "bounds": [
+        [
+          -3.33,
+          -3.55,
+          0.88
+        ],
+        [
+          -2.755,
+          -2.96,
+          0.899
+        ]
+      ],
+      "color": [
+        0.24,
+        0.25,
+        0.24
+      ],
+      "reason": "Fill the unscanned countertop immediately underneath the removed microwave."
+    }
+  ]
+}

@@ -493,8 +493,8 @@
     <axis
       xyz="0 0 -1" />
     <limit
-      lower="-1.39626"
-      upper="2.6"
+      lower="-2.0"
+      upper="2.0"
       effort="108"
       velocity="1.8849561" />
   </joint>
@@ -897,7 +897,7 @@
     <child
       link="Link_Left_Wrist_Upper_to_Wrist_Lower" />
     <axis
-      xyz="0 0 1" />
+      xyz="0 0 -1" />
     <limit
       lower="-1.396"
       upper="1.396"

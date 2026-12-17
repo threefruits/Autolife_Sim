@@ -12,12 +12,12 @@
 </p>
 
 Autolife_Sim 是 Autolife 机器人的 ROS 2 + Isaac Sim 仿真工作空间。它可以把
-机器人加载到 BEHAVIOR-1K、MolmoSpaces 或最小桌面场景中，并将仿真关节和
+机器人加载到 MolmoSpaces、RLS 扫描场景（可替换为可开门设备），以及最小桌面场景中，并将仿真关节和
 传感器连接到 ROS 2 controllers、RViz，以及可选的 Autolife-Planning。
 
 ## 主要功能
 
-- BEHAVIOR、MolmoSpaces 和本地 USD 共用同一个仿真启动入口。
+- MolmoSpaces、RLS 和本地 USD 共用同一个仿真启动入口。
 - 提供关节状态、关节命令、相机、LiDAR、IMU 和 TF 的 ROS 2 bridge。
 - 提供带命令仲裁和运行时检查的 ROS-native controllers。
 - 可选接入基于 ROS 2 actions 的 Autolife-Planning。
@@ -26,7 +26,7 @@ Autolife_Sim 是 Autolife 机器人的 ROS 2 + Isaac Sim 仿真工作空间。�
 
 ```mermaid
 flowchart LR
-    Scene["BEHAVIOR / MolmoSpaces / 本地 USD"] --> Isaac["Isaac Sim + Autolife USD"]
+    Scene["MolmoSpaces / RLS / 本地 USD"] --> Isaac["Isaac Sim + Autolife USD"]
     Isaac -->|关节状态 + 传感器| ROS["ROS 2 Jazzy"]
     ROS --> Control["Controllers + command mux"]
     Control -->|关节命令| Isaac
@@ -45,13 +45,10 @@ Python 3.12。两侧通过 DDS 通信，不应在同一个终端混合 Python �
 | ROS 2 | Jazzy |
 | 仿真环境 Python | 3.11 |
 | Isaac Sim | 5.1.0 |
-| OmniGibson | 3.8.0 |
-| BDDL | 3.7.0 |
-| BEHAVIOR-1K | commit `8579326f8a9719fe7a261f69ab0f27d545ac38a9` |
 | MolmoSpaces resource manager | `0.0.1b4` |
 
-还需要 Isaac Sim 支持的 NVIDIA GPU、Git 和 Conda。BEHAVIOR 与
-MolmoSpaces 数据集需要单独下载，不会提交到本仓库。
+还需要 Isaac Sim 支持的 NVIDIA GPU、Git 和 Conda。
+MolmoSpaces 资产需要单独下载，不会提交到本仓库。
 
 ## 安装
 
@@ -68,18 +65,20 @@ cd Autolife_Sim
 scripts/setup_autolife_sim_env.sh
 ```
 
-脚本会把已验证的 BEHAVIOR-1K 版本检出到
-`.deps/BEHAVIOR-1K`，调用其官方安装器，然后安装
-`requirements/autolife_sim.txt` 中固定的 MolmoSpaces 覆盖依赖。默认安装不会
-隐式复用本机已有环境，以保证结果确定；需要迁移旧环境时显式指定来源：
+脚本会创建 Python 3.11 Conda 环境，直接安装 NVIDIA Isaac Sim 5.1
+及其扩展缓存，然后安装 `requirements/autolife_sim.txt` 中的 MolmoSpaces
+资源管理器及其依赖。场景资产在下面的步骤中单独下载。
+
+如果目标环境已经存在，脚本会复用该环境。需要克隆其他 Python 3.11 环境时，
+可显式指定来源：
 
 ```bash
 AUTOLIFE_SIM_CLONE_FROM=my_existing_env scripts/setup_autolife_sim_env.sh
 ```
 
-上游安装器会显示 NVIDIA 和 BEHAVIOR 数据集许可。接受前请阅读官方
-[BEHAVIOR-1K 安装说明](https://behavior.stanford.edu/getting_started/installation.html)。
-阅读并同意后，如需非交互式安装，可给脚本添加 `--accept-licenses`。
+NVIDIA 许可和安装要求见
+[Isaac Sim Python 安装说明](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/install_python.html)。
+阅读并同意 EULA 后，可添加 `--accept-licenses` 进行非交互式接受。
 
 在系统 ROS 2 终端编译工作空间：
 
@@ -113,15 +112,25 @@ python src/autolife_simulation/scripts/start_autolife_simulation.py \
   --steps -1
 ```
 
-使用 `--scene-model` 切换场景：
+默认启动 MolmoSpaces；使用 `--scene-model` 切换场景：
 
 | 参数值 | 场景来源 |
 | --- | --- |
 | `molmospace_scene` | 配置的 MolmoSpaces 场景 |
 | `desk` | 本地桌面场景 |
-| `Wainscott_0_int` 或其他模型名 | 通过 OmniGibson 加载的 BEHAVIOR-1K 场景 |
+| `rls` | 原始 Robot Living Studio 扫描场景，使用浅色木地面 |
+| `rls2` | 原始 RLS 扫描场景，仅替换为可开门冰箱和微波炉 |
 
 服务器运行时可加 `--headless`；完整参数见 `--help`。
+
+首次使用 `rls` 或 `rls2` 前，在仿真环境中生成资产：
+
+```bash
+scripts/build_rls_scenes.sh --source-root ~/work/rls-digital-twin
+```
+
+两种场景均保留原始扫描房间和家具，并使用相同的浅色木地面；`rls2` 仅移除旧冰箱和微波炉的
+扫描三角面及碰撞，并在原位置放置可开门资产。详情见 [RLS 场景文档](src/autolife_simulation/RLS.md)。
 
 ### 2. 启动 ROS 2 controllers
 
@@ -177,7 +186,7 @@ ros2 launch autolife_planning_bridge planning.launch.py
 
 ```text
 Autolife_Sim/
-├── requirements/                 # 固定的仿真覆盖依赖
+├── requirements/                 # 固定的仿真依赖
 ├── scripts/                      # 环境安装和激活脚本
 ├── src/
 │   ├── asset/                    # 机器人、传感器和本地场景资产
@@ -187,7 +196,7 @@ Autolife_Sim/
 │   ├── autolife_planning_bridge/ # 可选 planning actions
 │   ├── autolife_planning_msgs/   # Planning action 定义
 │   ├── autolife_sensors/         # 传感器验证和 RViz
-│   └── autolife_simulation/      # Isaac Sim/OmniGibson 集成
+│   └── autolife_simulation/      # Isaac Sim 集成
 └── README.md
 ```
 
@@ -202,6 +211,5 @@ Autolife_Sim/
 许可证：
 
 - [NVIDIA Isaac Sim](https://docs.isaacsim.omniverse.nvidia.com/)
-- [BEHAVIOR-1K / OmniGibson](https://github.com/StanfordVL/BEHAVIOR-1K)
 - [MolmoSpaces](https://github.com/allenai/molmospaces)
 - [Autolife-Planning](https://github.com/AdaCompNUS/Autolife-Planning)

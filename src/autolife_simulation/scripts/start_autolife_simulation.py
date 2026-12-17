@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
 """
-Start Autolife simulation with a BEHAVIOR or MolmoSpaces scene.
+Start Autolife simulation with a MolmoSpaces or local USD scene.
 
-BEHAVIOR scenes use OmniGibson. MolmoSpaces scenes run directly in Isaac Sim
-without importing OmniGibson. Both paths normally run in the unified
-``autolife_sim`` Conda environment:
+Scenes run directly in Isaac Sim using the ``autolife_sim`` Conda environment:
 
     source scripts/activate_autolife_sim.sh
     python src/autolife_simulation/scripts/start_autolife_simulation.py
@@ -24,12 +22,10 @@ import sys
 from pathlib import Path
 
 WORKSPACE_ROOT = Path(__file__).resolve().parents[3]
-DEFAULT_BEHAVIOR_ROOT = Path(
-    os.environ.get("AUTOLIFE_BEHAVIOR_ROOT", WORKSPACE_ROOT / ".deps/BEHAVIOR-1K")
-)
-DEFAULT_OMNIGIBSON_ROOT = DEFAULT_BEHAVIOR_ROOT / "OmniGibson"
 DEFAULT_MOLMOSPACE_CONFIG = Path(__file__).resolve().parents[1] / "config" / "molmospace_scene.json"
 DEFAULT_DESK_CONFIG = Path(__file__).resolve().parents[1] / "config" / "desk.json"
+DEFAULT_RLS_CONFIG = Path(__file__).resolve().parents[1] / "config" / "rls.json"
+DEFAULT_RLS2_CONFIG = Path(__file__).resolve().parents[1] / "config" / "rls2.json"
 DEFAULT_AUTOLIFE_USD = WORKSPACE_ROOT / "src/asset/usd/autolife/autolife.usd"
 DEFAULT_AUTOLIFE_CONFIG = WORKSPACE_ROOT / "src/autolife_simulation/config/autolife.json"
 DEFAULT_SENSOR_OVERLAY_USD = WORKSPACE_ROOT / "src/asset/usd/world.usd"
@@ -51,7 +47,17 @@ DEFAULT_SENSOR_MANIFEST_PATH = WORKSPACE_ROOT / ".cache/runtime/autolife_sensor_
 DEFAULT_ROS2_JOINT_COMMAND_TOPIC = "/autolife/joint_command"
 MOLMOSPACE_SCENE_MODEL = "molmospace_scene"
 DESK_SCENE_MODEL = "desk"
-DIRECT_ISAAC_SCENE_MODELS = {MOLMOSPACE_SCENE_MODEL, DESK_SCENE_MODEL}
+SCENE_CONFIGS = {
+    MOLMOSPACE_SCENE_MODEL: DEFAULT_MOLMOSPACE_CONFIG,
+    DESK_SCENE_MODEL: DEFAULT_DESK_CONFIG,
+    "rls": DEFAULT_RLS_CONFIG,
+    "rls2": DEFAULT_RLS2_CONFIG,
+}
+SCENE_CONFIGS.update({
+    f"wbtamp{i}": WORKSPACE_ROOT / f"src/autolife_simulation/config/wbtamp{i}.json"
+    for i in range(1, 6)
+})
+DIRECT_ISAAC_SCENE_MODELS = set(SCENE_CONFIGS)
 DEFAULT_PHYSX_MOUSE_PICKING_FORCE = 10.0
 ISAAC_SIM_PYTHON_ENV = "AUTOLIFE_ISAAC_SIM_PYTHON"
 
@@ -61,7 +67,7 @@ BASE_JOINT_NAMES = (
     "Joint_Ground_Vehicle_Z",
 )
 
-# The main joint Drive values are copied from the previous BEHAVIOR world.usd.
+# The main joint Drive values are copied from the repository world.usd.
 # Keep the session overlay off those Drive attributes so Property/Gain Tuner
 # edits take effect immediately.  Only solver and mimic-joint stability values
 # are overlaid in the disposable session layer.
@@ -293,15 +299,16 @@ def _ensure_isaac_sim_python() -> None:
 
 def _parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(
-        description="Start Autolife simulation with a BEHAVIOR or pinned MolmoSpaces scene."
+        description="Start Autolife simulation with a MolmoSpaces or local USD scene."
     )
-    parser.add_argument("--omnigibson-root", type=Path, default=DEFAULT_OMNIGIBSON_ROOT)
     parser.add_argument(
         "--scene-model",
-        default="Wainscott_0_int",
+        choices=sorted(DIRECT_ISAAC_SCENE_MODELS),
+        default=MOLMOSPACE_SCENE_MODEL,
         help=(
-            "BEHAVIOR model name, 'molmospace_scene' for the pinned furnished "
-            "home, or 'desk' for the independent single-table scene."
+            "'molmospace_scene' for the pinned furnished "
+            "home, 'desk' for a single table, 'rls' for the Gazebo scans, "
+            "or 'rls2' for the same scans with an openable fridge and microwave."
         ),
     )
     parser.add_argument(
@@ -336,7 +343,7 @@ def _parse_args() -> argparse.Namespace:
         default=DEFAULT_DRIVE_PROFILE_USD,
         help=(
             "USD whose Autolife joint Drive values are copied at startup; defaults "
-            "to the previously validated BEHAVIOR world.usd."
+            "to the repository world.usd."
         ),
     )
     parser.add_argument("--sensor-overlay-usd", type=Path, default=DEFAULT_SENSOR_OVERLAY_USD)
@@ -366,11 +373,6 @@ def _parse_args() -> argparse.Namespace:
         default=None,
         metavar=("W", "X", "Y", "Z"),
         help="Initial robot root orientation; MolmoSpaces uses the pinned scene spawn by default.",
-    )
-    parser.add_argument(
-        "--quick-load",
-        action="store_true",
-        help="Only load scene structure categories for faster smoke tests.",
     )
     parser.add_argument(
         "--headless",
@@ -480,6 +482,13 @@ def _resolve_molmospace_scene_usd(config: dict, asset_root: Path) -> Path:
         / scene["entrypoint"]
     )
     if not scene_usd.is_file():
+        if config["scene_model"] in {"rls", "rls2"}:
+            raise FileNotFoundError(
+                f"RLS scene has not been built: {scene_usd}\n"
+                "Build it with: scripts/build_rls_scenes.sh "
+                f"--variant {config['scene_model']}\n"
+                "Use --source-root PATH if rls-digital-twin is not beside this repository."
+            )
         downloader = Path(__file__).resolve().parent / "download_molmospace_scene.py"
         raise FileNotFoundError(
             f"MolmoSpaces scene is not installed: {scene_usd}\n"
@@ -786,6 +795,29 @@ def _filter_molmospace_scene_content(stage, config: dict) -> int:
     return len(objaverse_roots)
 
 
+def _disable_molmospace_ceiling(stage, config: dict) -> int:
+    """Remove ceiling geometry for this run without editing downloaded assets."""
+    if not config.get("scene_content", {}).get("disable_ceiling", False):
+        return 0
+
+    from pxr import Usd
+
+    default_prim = stage.GetDefaultPrim()
+    geometry_prim = default_prim.GetChild("Geometry") if default_prim else None
+    if not geometry_prim:
+        raise RuntimeError("MolmoSpaces stage has no Geometry prim to filter")
+
+    ceiling_prims = [
+        prim
+        for prim in geometry_prim.GetChildren()
+        if prim.GetName().lower().startswith("ceiling_")
+    ]
+    with Usd.EditContext(stage, stage.GetSessionLayer()):
+        for prim in ceiling_prims:
+            prim.SetActive(False)
+    return len(ceiling_prims)
+
+
 def _molmospace_stabilization_config(config: dict) -> dict:
     configured = config.get("articulated_object_stabilization", {})
     defaults = DEFAULT_MOLMOSPACE_ARTICULATION_STABILIZATION
@@ -871,18 +903,6 @@ def _stabilize_molmospace_articulations(stage, config: dict) -> dict[str, int]:
             counts[joint_type] += 1
 
     return counts
-
-
-def _add_local_omnigibson_to_path(omnigibson_root: Path) -> None:
-    omnigibson_root = omnigibson_root.expanduser().resolve()
-    if not (omnigibson_root / "omnigibson").is_dir():
-        if importlib.util.find_spec("omnigibson") is not None:
-            return
-        raise FileNotFoundError(
-            f"OmniGibson package directory not found under {omnigibson_root}. "
-            "Run scripts/setup_autolife_sim_env.sh first."
-        )
-    sys.path.insert(0, str(omnigibson_root))
 
 
 def _enable_ros2_bridge_extensions() -> None:
@@ -1502,117 +1522,7 @@ def _initialize_ros2_sensor_outputs(
         _emit(f"Initialized ROS2 sensor node {index}/{total}: {node_name}")
 
 
-def _run_behavior(args: argparse.Namespace) -> int:
-    if args.robot_position is None:
-        args.robot_position = DEFAULT_ROBOT_POSITION
-    if args.robot_orientation_wxyz is None:
-        args.robot_orientation_wxyz = DEFAULT_ROBOT_ORIENTATION_WXYZ
-
-    _add_local_omnigibson_to_path(args.omnigibson_root)
-
-    os.environ.setdefault("OMNI_KIT_ACCEPT_EULA", "YES")
-    if args.headless:
-        os.environ["OMNIGIBSON_HEADLESS"] = "True"
-    if not args.no_ros2_bridge:
-        _assert_ros2_bridge_env()
-
-    import omnigibson as og
-    from omnigibson.macros import gm
-
-    gpu_total_capacity = args.gpu_total_aggregate_pairs_capacity
-    gpu_found_lost_capacity = args.gpu_found_lost_aggregate_pairs_capacity
-    if gpu_total_capacity is not None or gpu_found_lost_capacity is not None:
-        if gpu_total_capacity is None:
-            gpu_total_capacity = gm.GPU_AGGR_PAIRS_CAPACITY
-        if gpu_found_lost_capacity is None:
-            gpu_found_lost_capacity = gm.GPU_AGGR_PAIRS_CAPACITY
-        if gpu_total_capacity <= 0 or gpu_found_lost_capacity <= 0:
-            raise ValueError("GPU aggregate pair capacities must be positive integers")
-        # OmniGibson reads this macro while constructing its PhysicsContext. Use
-        # the larger value during construction, then apply and verify each exact
-        # value below while the simulation is stopped.
-        gm.GPU_AGGR_PAIRS_CAPACITY = max(gpu_total_capacity, gpu_found_lost_capacity)
-
-    if args.quick_load:
-        from omnigibson.utils.constants import STRUCTURE_CATEGORIES
-
-    cfg = {
-        "scene": {
-            "type": "InteractiveTraversableScene",
-            "scene_model": args.scene_model,
-        },
-    }
-    if args.quick_load:
-        cfg["scene"]["load_object_categories"] = list(STRUCTURE_CATEGORIES)
-    _emit(f"Backend: OmniGibson (BEHAVIOR scene {args.scene_model})")
-
-    og.Environment(configs=cfg)
-
-    # Add the external USD while simulation is stopped, then play again after
-    # PhysX has the articulation and bridge graph in the stage.
-    og.sim.stop()
-    if gpu_total_capacity is not None and gpu_found_lost_capacity is not None:
-        actual_total, actual_found_lost = _configure_gpu_aggregate_pair_capacities(
-            physics_context=og.sim.get_physics_context(),
-            total_capacity=gpu_total_capacity,
-            found_lost_capacity=gpu_found_lost_capacity,
-        )
-        _emit(
-            "Configured PhysX GPU aggregate pair capacities: "
-            f"total={actual_total}, foundLost={actual_found_lost}"
-        )
-
-    with og.sim.editing_usd():
-        root_joint_path = _populate_autolife_stage(og.sim.stage, args)
-
-    if not args.no_ros2_bridge:
-        usd_guard_was_enabled = getattr(og.sim, "_usd_guard_enabled", False)
-        if usd_guard_was_enabled:
-            og.sim._disable_usd_guard()
-        try:
-            _enable_ros2_bridge_extensions()
-            # Let newly enabled extensions register their OmniGraph node types.
-            if og.app is not None:
-                og.app.update()
-        finally:
-            if usd_guard_was_enabled:
-                og.sim._enable_usd_guard()
-
-        with og.sim.editing_usd():
-            deferred_sensor_nodes = _create_ros2_graphs(og.sim.stage, args, root_joint_path)
-    else:
-        deferred_sensor_nodes = []
-
-    og.sim.play()
-    _initialize_ros2_sensor_outputs(
-        args.sensor_graph_path,
-        deferred_sensor_nodes,
-        og.sim.step,
-    )
-
-    if not gm.HEADLESS:
-        og.sim.enable_viewer_camera_teleoperation()
-
-    _emit("Simulation is running. Press Ctrl+C to exit.")
-    step = 0
-    try:
-        while args.steps < 0 or step < args.steps:
-            og.sim.step()
-            step += 1
-    except KeyboardInterrupt:
-        _emit("Stopping simulation.")
-    finally:
-        og.shutdown()
-
-    # og.shutdown exits in normal standalone usage, but return 0 for callers
-    # that embed this script.
-    return 0
-
-
 def _run_molmospace(args: argparse.Namespace) -> int:
-    if args.quick_load:
-        raise ValueError("--quick-load is only supported for BEHAVIOR / OmniGibson scenes")
-
     config = _load_molmospace_config(args.molmospace_config)
     if config["scene_model"] != args.scene_model:
         raise ValueError(
@@ -1633,7 +1543,7 @@ def _run_molmospace(args: argparse.Namespace) -> int:
         and not config.get("additional_assets", {}).get("lightwheel_microwave", False)
     ):
         args.no_lightwheel_microwave = True
-        _emit("MolmoSpaces config keeps native furnishing; Lightwheel microwave disabled")
+        _emit("Scene configuration keeps its own furnishing; Lightwheel microwave disabled")
     physics_config = config["physics"]
     physics_frequency_hz = float(physics_config.get("physics_frequency_hz", 120.0))
     rendering_frequency_hz = float(physics_config.get("rendering_frequency_hz", 30.0))
@@ -1654,12 +1564,11 @@ def _run_molmospace(args: argparse.Namespace) -> int:
     if not args.no_ros2_bridge:
         _assert_ros2_bridge_env()
 
-    # This branch deliberately imports only Isaac Sim APIs. MolmoSpaces is a
-    # complete USD stage and does not need an OmniGibson Scene wrapper.
+    # Open the complete USD stage directly in Isaac Sim.
     from isaacsim import SimulationApp
 
-    _emit("Backend: Isaac Sim direct USD (OmniGibson is not imported)")
-    _emit(f"Opening MolmoSpaces-compatible USD stage: {scene_usd}")
+    _emit("Backend: Isaac Sim direct USD")
+    _emit(f"Opening {args.scene_model} USD stage: {scene_usd}")
     experience = _resolve_isaac_sim_experience(
         args.isaac_sim_experience, args.headless
     )
@@ -1703,11 +1612,22 @@ def _run_molmospace(args: argparse.Namespace) -> int:
         stage = get_current_stage()
         if stage is None:
             raise RuntimeError(f"Isaac Sim did not open the MolmoSpaces stage: {scene_usd}")
+        if not args.headless and config.get("viewer_camera"):
+            from isaacsim.core.utils.viewports import set_camera_view
+
+            camera = config["viewer_camera"]
+            set_camera_view(eye=camera["eye"], target=camera["target"])
         filtered_objaverse_count = _filter_molmospace_scene_content(stage, config)
         if filtered_objaverse_count:
             _emit(
                 "Disabled random Objaverse filler in the session layer: "
                 f"roots={filtered_objaverse_count}; native THOR furniture preserved"
+            )
+        disabled_ceiling_count = _disable_molmospace_ceiling(stage, config)
+        if disabled_ceiling_count:
+            _emit(
+                "Disabled MolmoSpaces ceiling in the session layer: "
+                f"prims={disabled_ceiling_count}"
             )
         if not args.headless:
             # Stage loading resets per-stage PhysX settings, so enable and
@@ -1720,7 +1640,7 @@ def _run_molmospace(args: argparse.Namespace) -> int:
             stage_units_in_meters=1.0,
         )
         _emit(
-            "Simulation timing matches the previous BEHAVIOR baseline: "
+            "Simulation timing: "
             f"physics={physics_frequency_hz:g} Hz, rendering={rendering_frequency_hz:g} Hz"
         )
         simulation_context.stop()
@@ -1762,7 +1682,23 @@ def _run_molmospace(args: argparse.Namespace) -> int:
         else:
             deferred_sensor_nodes = []
 
-        simulation_context.play()
+        initial_joints = config.get("robot_spawn", {}).get("joint_positions", {})
+        if initial_joints:
+            simulation_context.reset()
+        else:
+            simulation_context.play()
+        if initial_joints:
+            import numpy as np
+            from isaacsim.core.prims import SingleArticulation
+            from isaacsim.core.utils.types import ArticulationAction
+            robot = SingleArticulation(prim_path=root_joint_path,
+                name="configured_initial_posture", reset_xform_properties=False)
+            robot.initialize()
+            indices = np.asarray([robot.get_dof_index(n) for n in initial_joints], dtype=np.int32)
+            positions = np.asarray(list(initial_joints.values()), dtype=np.float32)
+            robot.set_joint_positions(positions, joint_indices=indices)
+            robot.apply_action(ArticulationAction(joint_positions=positions,joint_indices=indices))
+            _emit(f"Initialized configured robot posture: joints={len(initial_joints)}")
         _initialize_ros2_sensor_outputs(
             args.sensor_graph_path,
             deferred_sensor_nodes,
@@ -1790,6 +1726,11 @@ def _run_molmospace(args: argparse.Namespace) -> int:
                 step += 1
         except KeyboardInterrupt:
             _emit("Stopping simulation.")
+    except Exception:
+        # Kit shutdown can hide a pending Python exception. Emit it first.
+        import traceback
+        _emit(traceback.format_exc())
+        raise
     finally:
         if simulation_context is not None:
             simulation_context.stop()
@@ -1803,15 +1744,12 @@ def _run_molmospace(args: argparse.Namespace) -> int:
 def main() -> int:
     """Parse command-line arguments and run the selected scene backend."""
     args = _parse_args()
-    if args.scene_model in DIRECT_ISAAC_SCENE_MODELS:
-        if (
-            args.scene_model == DESK_SCENE_MODEL
-            and args.molmospace_config == DEFAULT_MOLMOSPACE_CONFIG
-        ):
-            args.molmospace_config = DEFAULT_DESK_CONFIG
-        _ensure_isaac_sim_python()
-        return _run_molmospace(args)
-    return _run_behavior(args)
+    if (
+        args.molmospace_config == DEFAULT_MOLMOSPACE_CONFIG
+    ):
+        args.molmospace_config = SCENE_CONFIGS[args.scene_model]
+    _ensure_isaac_sim_python()
+    return _run_molmospace(args)
 
 
 if __name__ == "__main__":

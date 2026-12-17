@@ -1,0 +1,3 @@
+# Isolated authoring environment; do not install usd-core into Isaac Sim.
+numpy==1.26.0
+usd-core==25.5.1

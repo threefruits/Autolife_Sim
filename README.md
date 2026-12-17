@@ -12,13 +12,13 @@
 </p>
 
 Autolife_Sim is the ROS 2 and Isaac Sim workspace for the Autolife robot. It
-loads the robot into BEHAVIOR-1K, MolmoSpaces, or a minimal desk scene and
+loads the robot into MolmoSpaces, scanned RLS scenes with optional openable appliances, or a minimal desk scene and
 connects simulation joints and sensors to ROS 2 controllers, RViz, and the
 optional Autolife-Planning stack.
 
 ## Features
 
-- A single simulator entry point for BEHAVIOR, MolmoSpaces, and local USD
+- A single simulator entry point for MolmoSpaces, RLS, and local USD
   scenes.
 - ROS 2 joint-state, joint-command, camera, LiDAR, IMU, and TF bridges.
 - ROS-native controllers with command arbitration and runtime checks.
@@ -28,7 +28,7 @@ optional Autolife-Planning stack.
 
 ```mermaid
 flowchart LR
-    Scene["BEHAVIOR / MolmoSpaces / local USD"] --> Isaac["Isaac Sim + Autolife USD"]
+    Scene["MolmoSpaces / RLS / local USD"] --> Isaac["Isaac Sim + Autolife USD"]
     Isaac -->|joint states + sensors| ROS["ROS 2 Jazzy"]
     ROS --> Control["Controllers + command mux"]
     Control -->|joint command| Isaac
@@ -47,14 +47,11 @@ The simulator runs in Python 3.11. Controllers and RViz run in the system ROS
 | ROS 2 | Jazzy |
 | Python in the simulator environment | 3.11 |
 | Isaac Sim | 5.1.0 |
-| OmniGibson | 3.8.0 |
-| BDDL | 3.7.0 |
-| BEHAVIOR-1K | commit `8579326f8a9719fe7a261f69ab0f27d545ac38a9` |
 | MolmoSpaces resource manager | `0.0.1b4` |
 
-An NVIDIA GPU supported by Isaac Sim, Git, and Conda are required. BEHAVIOR
-and MolmoSpaces datasets are downloaded separately and are not committed to
-this repository.
+An NVIDIA GPU supported by Isaac Sim, Git, and Conda are required.
+MolmoSpaces assets are downloaded separately and are not committed to this
+repository.
 
 ## Installation
 
@@ -72,20 +69,21 @@ Create the unified simulator environment:
 scripts/setup_autolife_sim_env.sh
 ```
 
-The script checks out the validated BEHAVIOR-1K revision
-under `.deps/BEHAVIOR-1K`, invokes its official installer, and applies the
-pinned MolmoSpaces overlay from `requirements/autolife_sim.txt`. A legacy
-environment is used only when explicitly selected, which keeps the default
-installation deterministic. To migrate an existing environment:
+The script creates a Python 3.11 Conda environment, installs Isaac Sim 5.1
+and its extension cache directly from NVIDIA, then installs the MolmoSpaces
+resource manager and its dependencies from `requirements/autolife_sim.txt`.
+Scene assets are downloaded separately in the step below.
+
+An existing environment is reused if present. To clone another Python 3.11
+environment instead of creating a fresh one:
 
 ```bash
 AUTOLIFE_SIM_CLONE_FROM=my_existing_env scripts/setup_autolife_sim_env.sh
 ```
 
-The upstream installer presents the NVIDIA and BEHAVIOR dataset licenses. See
-the official [BEHAVIOR-1K installation guide](https://behavior.stanford.edu/getting_started/installation.html)
-before accepting them. For a non-interactive installation after reviewing the
-licenses, pass `--accept-licenses` to the setup script.
+See the [Isaac Sim Python installation guide](https://docs.isaacsim.omniverse.nvidia.com/5.1.0/installation/install_python.html)
+for NVIDIA's EULA and installation requirements. After reviewing the EULA,
+pass `--accept-licenses` for non-interactive acceptance.
 
 Build the ROS 2 workspace in a system-ROS terminal:
 
@@ -120,15 +118,26 @@ python src/autolife_simulation/scripts/start_autolife_simulation.py \
   --steps -1
 ```
 
-Select the scene with `--scene-model`:
+MolmoSpaces is the default. Select the scene with `--scene-model`:
 
 | Value | Scene source |
 | --- | --- |
 | `molmospace_scene` | Configured MolmoSpaces scene |
 | `desk` | Local desk scene |
-| `Wainscott_0_int` or another model name | BEHAVIOR-1K scene through OmniGibson |
+| `rls` | Scanned Robot Living Studio with light wood ground |
+| `rls2` | Original RLS scans with only the fridge and microwave replaced by openable assets |
 
 Use `--headless` for server execution and `--help` for all launcher options.
+
+For `rls` and `rls2`, build their assets once before launching:
+
+```bash
+scripts/build_rls_scenes.sh --source-root ~/work/rls-digital-twin
+```
+
+See [RLS scene documentation](src/autolife_simulation/RLS.md) for appliance
+replacement bounds, interaction, and physics validation. Both variants retain
+the original scanned room and furniture, with shared light wood ground.
 
 ### 2. Start ROS 2 controllers
 
@@ -186,7 +195,7 @@ and `log/`; these paths are ignored by Git.
 
 ```text
 Autolife_Sim/
-├── requirements/                 # Pinned simulator overlay
+├── requirements/                 # Simulator resource dependencies
 ├── scripts/                      # Environment setup and activation
 ├── src/
 │   ├── asset/                    # Robot, sensor, and local scene assets
@@ -196,7 +205,7 @@ Autolife_Sim/
 │   ├── autolife_planning_bridge/ # Optional planning actions
 │   ├── autolife_planning_msgs/   # Planning action definitions
 │   ├── autolife_sensors/         # Sensor bridge validation and RViz
-│   └── autolife_simulation/      # Isaac Sim/OmniGibson integration
+│   └── autolife_simulation/      # Isaac Sim integration
 └── README.zh-CN.md
 ```
 
@@ -211,6 +220,24 @@ This repository is licensed under the [Apache License 2.0](LICENSE). External
 simulators, datasets, and assets retain their own licenses:
 
 - [NVIDIA Isaac Sim](https://docs.isaacsim.omniverse.nvidia.com/)
-- [BEHAVIOR-1K / OmniGibson](https://github.com/StanfordVL/BEHAVIOR-1K)
 - [MolmoSpaces](https://github.com/allenai/molmospaces)
 - [Autolife-Planning](https://github.com/AdaCompNUS/Autolife-Planning)
+# WBTAMP benchmark scenes
+
+The five scenes from `../WBTAMP/benchmark.pdf` are generated from one shared
+geometric description in WBTAMP. Launcher names are `wbtamp1` through `wbtamp5`.
+
+```bash
+source scripts/activate_autolife_sim.sh
+python src/autolife_simulation/scripts/start_autolife_simulation.py --scene-model wbtamp4
+```
+
+Regenerate assets/configurations using WBTAMP's
+`scripts/benchmark_isaac_five.py --build-only`, followed in the Isaac environment
+by `scripts/render_isaac_benchmarks.py --build-only`. Configurations preserve the
+planning initial joint posture. USD files retain movable rigid bodies and the
+fridge hinge; keypose replay overrides physics only in a session layer.
+
+Planning, keypose videos, ACT demonstrations/training, controller validation and
+scope are documented in [WBTAMP's benchmark guide](../WBTAMP/docs/ISAAC_BENCHMARKS.md).
+

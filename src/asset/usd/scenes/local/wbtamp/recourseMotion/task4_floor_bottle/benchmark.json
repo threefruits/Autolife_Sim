@@ -1,0 +1,421 @@
+{
+  "name": "task4_floor_bottle",
+  "title": "Clear the fridge and store a floor bottle",
+  "bounds": [
+    -2.4,
+    2.25,
+    -3.45,
+    2.65
+  ],
+  "initial_base": [
+    -0.22830679180274835,
+    0.32202839635945896,
+    -1.1984604054774703
+  ],
+  "static": [
+    {
+      "box": {
+        "name": "wall_left",
+        "center": [
+          -2.46,
+          -0.40000000000000013,
+          1.25
+        ],
+        "size": [
+          0.12,
+          6.34,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "wall_right",
+        "center": [
+          2.31,
+          -0.40000000000000013,
+          1.25
+        ],
+        "size": [
+          0.12,
+          6.34,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "wall_back",
+        "center": [
+          -0.07499999999999996,
+          2.71,
+          1.25
+        ],
+        "size": [
+          4.65,
+          0.12,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "wall_front",
+        "center": [
+          -0.07499999999999996,
+          -3.5100000000000002,
+          1.25
+        ],
+        "size": [
+          4.65,
+          0.12,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "counter",
+        "center": [
+          1.85,
+          1.0,
+          0.45
+        ],
+        "size": [
+          0.7,
+          3.2,
+          0.9
+        ],
+        "shape": "asset:counter_cad",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.72,
+        0.69,
+        0.62
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "fridge_shell",
+        "center": [
+          1.865,
+          -1.63,
+          0.96
+        ],
+        "size": [
+          0.648,
+          0.96,
+          1.92
+        ],
+        "shape": "asset:fridge_shell_connected",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.52,
+        0.31,
+        0.16
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "fridge_shelf",
+        "center": [
+          1.85,
+          -1.63,
+          0.65
+        ],
+        "size": [
+          0.618,
+          0.8,
+          0.045
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.76,
+        0.79,
+        0.82
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    }
+  ],
+  "movable": [
+    {
+      "box": {
+        "name": "chair",
+        "center": [
+          0.3338142457155957,
+          -0.9944869665112107,
+          0.29
+        ],
+        "size": [
+          0.72,
+          0.54,
+          0.58
+        ],
+        "shape": "asset:chair",
+        "rotation": [
+          0.0,
+          0.0,
+          -0.05484942653727582
+        ]
+      },
+      "color": [
+        0.12,
+        0.31,
+        0.52
+      ],
+      "graspable": false,
+      "pushable": true,
+      "tool": false,
+      "mass": 4.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "fridge_door",
+        "center": [
+          1.465,
+          -1.63,
+          0.96
+        ],
+        "size": [
+          0.15,
+          0.84,
+          1.86
+        ],
+        "shape": "asset:fridge_panel_fitted",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.83,
+        0.84,
+        0.86
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 8.0,
+      "visual": "components",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    },
+    {
+      "box": {
+        "name": "bottle",
+        "center": [
+          0.3868846609749516,
+          -0.45235969910595447,
+          0.13
+        ],
+        "size": [
+          0.075,
+          0.075,
+          0.26
+        ],
+        "shape": "asset:bottle_cad",
+        "rotation": [
+          0.0,
+          0.0,
+          0.11267081618994311
+        ]
+      },
+      "color": [
+        0.2,
+        0.54,
+        0.76
+      ],
+      "graspable": true,
+      "pushable": false,
+      "tool": false,
+      "mass": 0.3,
+      "visual": "bottle",
+      "wrist_push_while_carrying": false,
+      "sweepable": false
+    }
+  ],
+  "regions": [
+    {
+      "name": "fridge_inside",
+      "center": [
+        1.68,
+        -1.63,
+        0.6725
+      ],
+      "size": [
+        0.2,
+        0.57
+      ],
+      "container": "fridge",
+      "containment": "footprint",
+      "shape": "rectangle",
+      "body": null,
+      "surface_offset_z": 0.0
+    }
+  ],
+  "goals": [
+    [
+      "bottle",
+      "fridge_inside"
+    ]
+  ],
+  "expected": [],
+  "doors": [
+    {
+      "name": "fridge",
+      "body": "fridge_door",
+      "hinge": [
+        1.48,
+        -2.05,
+        0.96
+      ],
+      "center_local": [
+        -0.015,
+        0.42,
+        0.0
+      ],
+      "handle_local": [
+        -0.07,
+        0.64,
+        0.2
+      ],
+      "open_angle": 2.356194490192345,
+      "symbolic_open": true,
+      "opening_space_center": [
+        1.089,
+        -1.947,
+        0.96
+      ],
+      "opening_space_size": [
+        1.0,
+        1.58,
+        1.92
+      ]
+    }
+  ],
+  "notes": "",
+  "max_push": 1.0,
+  "clearance": 0.01,
+  "initial_ankle": 0.75,
+  "max_pushes_per_object": 1,
+  "uniform_obstacle_clearance": false,
+  "robot_env_clearance": null,
+  "contact_keypose_clearance": null,
+  "variable_sweep_contact": false,
+  "indexed_static_field": true,
+  "evaluate_push_endpoint_risk": true,
+  "release_height": 0.0,
+  "spawn_base_from_scene": true
+}

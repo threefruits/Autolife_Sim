@@ -1,7 +1,7 @@
 # autolife_sensors
 
 Sensor naming, runtime validation, and RViz configuration for the Autolife
-Isaac Sim / OmniGibson setup.
+Isaac Sim setup.
 
 This package does not publish sensor data by itself. Sensor publishers are
 created by the Isaac Sim ActionGraph in `autolife_simulation`. This package
@@ -127,6 +127,14 @@ camera_gripper_left_optical_frame
 camera_gripper_right_optical_frame
 ```
 
+The forehead RGB camera center coincides with the planning URDF's
+`Link_Camera_Head_Forehead`. This CAD frame uses +Z forward and +Y up; ROS
+optical frames use +Z forward and +Y down. The USD render camera uses -Z
+forward and +Y up. The RealSense mount converts between these conventions
+without adding a viewing-angle offset. Depth retains the D435i asset's
+15 mm baseline relative to RGB, and the published forehead depth/points are
+rendered from the RGB camera frame.
+
 LiDAR and IMU messages use their robot link frames:
 
 ```text
@@ -171,7 +179,7 @@ The manifest path is controlled by the simulation loader:
 
 ```bash
 python3 src/autolife_simulation/scripts/start_autolife_simulation.py \
-  --scene-model Wainscott_0_int \
+  --scene-model molmospace_scene \
   --sensor-manifest-path .cache/runtime/autolife_sensor_manifest.json \
   --steps -1
 ```

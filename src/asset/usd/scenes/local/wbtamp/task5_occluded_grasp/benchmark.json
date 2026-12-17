@@ -1,0 +1,341 @@
+{
+  "name": "task5_occluded_grasp",
+  "title": "Move a side table while leaving a visual occluder",
+  "bounds": [
+    -2.6,
+    2.6,
+    -2.8,
+    1.05
+  ],
+  "initial_base": [
+    0.0,
+    -2.25,
+    1.5707963267948966
+  ],
+  "static": [
+    {
+      "box": {
+        "name": "wall_left",
+        "center": [
+          -2.66,
+          -0.8749999999999999,
+          1.25
+        ],
+        "size": [
+          0.12,
+          4.09,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "wall_right",
+        "center": [
+          2.66,
+          -0.8749999999999999,
+          1.25
+        ],
+        "size": [
+          0.12,
+          4.09,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "wall_back",
+        "center": [
+          0.0,
+          1.11,
+          1.25
+        ],
+        "size": [
+          5.2,
+          0.12,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "wall_front",
+        "center": [
+          0.0,
+          -2.86,
+          1.25
+        ],
+        "size": [
+          5.2,
+          0.12,
+          2.5
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.78,
+        0.76,
+        0.69
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "coffee_table",
+        "center": [
+          0.96,
+          0.1,
+          0.275
+        ],
+        "size": [
+          0.95,
+          1.55,
+          0.55
+        ],
+        "shape": "asset:coffee_cad",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.52,
+        0.31,
+        0.16
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "sofa",
+        "center": [
+          -1.42,
+          -0.1,
+          0.425
+        ],
+        "size": [
+          1.05,
+          1.9,
+          0.85
+        ],
+        "shape": "asset:sofa_cad",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.52,
+        0.31,
+        0.16
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 5.0,
+      "visual": "components"
+    }
+  ],
+  "movable": [
+    {
+      "box": {
+        "name": "small_table",
+        "center": [
+          -0.2,
+          -1.22,
+          0.275
+        ],
+        "size": [
+          1.0,
+          0.72,
+          0.55
+        ],
+        "shape": "asset:side_table",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.52,
+        0.31,
+        0.16
+      ],
+      "graspable": false,
+      "pushable": true,
+      "tool": false,
+      "mass": 7.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "stool",
+        "center": [
+          0.05,
+          -0.1,
+          0.3
+        ],
+        "size": [
+          0.58,
+          0.4,
+          0.6
+        ],
+        "shape": "asset:stool",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.52,
+        0.31,
+        0.16
+      ],
+      "graspable": false,
+      "pushable": false,
+      "tool": false,
+      "mass": 2.0,
+      "visual": "components"
+    },
+    {
+      "box": {
+        "name": "cube",
+        "center": [
+          0.05,
+          -0.1,
+          0.025
+        ],
+        "size": [
+          0.05,
+          0.05,
+          0.05
+        ],
+        "shape": "box",
+        "rotation": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "color": [
+        0.86,
+        0.27,
+        0.09
+      ],
+      "graspable": true,
+      "pushable": false,
+      "tool": false,
+      "mass": 0.1,
+      "visual": "components"
+    }
+  ],
+  "regions": [
+    {
+      "name": "coffee_top",
+      "center": [
+        0.96,
+        -0.12,
+        0.55
+      ],
+      "size": [
+        0.4,
+        0.4
+      ],
+      "container": null,
+      "containment": "footprint",
+      "shape": "rectangle"
+    }
+  ],
+  "goals": [
+    [
+      "cube",
+      "coffee_top"
+    ]
+  ],
+  "expected": [
+    [
+      "push",
+      "small_table"
+    ],
+    [
+      "pick",
+      "cube"
+    ],
+    [
+      "place",
+      "cube"
+    ]
+  ],
+  "doors": [],
+  "notes": "Clean textured CAD sofa and larger coffee/side tables replace the RLS scans. The cube is grasped beneath an unmoved four-legged stool.",
+  "max_push": 1.1,
+  "clearance": 0.01,
+  "initial_ankle": 0.0,
+  "max_pushes_per_object": 1
+}

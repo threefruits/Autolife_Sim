@@ -1,11 +1,11 @@
 # autolife_hardware
 
 This package contains an early `ros2_control` hardware interface for Autolife.
-It is not part of the current Isaac Sim / OmniGibson simulation workflow.
+It is not part of the current Isaac Sim simulation workflow.
 
 The active simulation stack uses:
 
-- `autolife_simulation` for Isaac Sim / OmniGibson scene loading and ROS 2 bridge setup.
+- `autolife_simulation` for Isaac Sim scene loading and ROS 2 bridge setup.
 - `autolife_control` for ROS 2 controller nodes and command muxing.
 - `autolife_sensors` for sensor naming, validation, and RViz configuration.
 
