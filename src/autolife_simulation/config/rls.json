@@ -4,7 +4,7 @@
   "scene": {
     "source": "local",
     "version": "local",
-    "directory": "rls",
+    "directory": "rls_studio",
     "entrypoint": "scene.usda"
   },
   "additional_assets": {
@@ -14,17 +14,8 @@
     "disable_objaverse_objects": false
   },
   "robot_spawn": {
-    "position": [
-      0.0,
-      0.0,
-      0.05
-    ],
-    "orientation_wxyz": [
-      1.0,
-      0.0,
-      0.0,
-      0.0
-    ]
+    "position": [0.0, 0.0, 0.001],
+    "orientation_wxyz": [1.0, 0.0, 0.0, 0.0]
   },
   "physics": {
     "physics_frequency_hz": 120,
@@ -34,6 +25,7 @@
   },
   "interaction": {
     "enable_physx_ui": true,
+    "mouse_grab_ignore_invisible": false,
     "mouse_picking_force": 10.0
   },
   "robot_mouse_interaction": {
@@ -43,29 +35,10 @@
     "minimum_solver_velocity_iteration_count": 4
   },
   "articulated_object_stabilization": {
-    "enabled": true,
-    "joint_friction": 0.05,
-    "revolute": {
-      "damping": 0.08,
-      "max_force": 6.0,
-      "max_velocity": 120.0
-    },
-    "prismatic": {
-      "damping": 6.0,
-      "max_force": 20.0,
-      "max_velocity": 0.5
-    }
+    "enabled": false
   },
   "viewer_camera": {
-    "eye": [
-      10,
-      12,
-      14
-    ],
-    "target": [
-      0.5,
-      0.2,
-      0.4
-    ]
+    "eye": [1.23, 2.45, 1.95],
+    "target": [-1.47, -0.73, 0.84]
   }
 }

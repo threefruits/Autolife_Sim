@@ -12,7 +12,7 @@
 </p>
 
 Autolife_Sim is the ROS 2 and Isaac Sim workspace for the Autolife robot. It
-loads the robot into MolmoSpaces, scanned RLS scenes with optional openable appliances, or a minimal desk scene and
+loads the robot into MolmoSpaces, the interactive RLS studio, legacy RLS scans, or a minimal desk scene and
 connects simulation joints and sensors to ROS 2 controllers, RViz, and the
 optional Autolife-Planning stack.
 
@@ -124,20 +124,22 @@ MolmoSpaces is the default. Select the scene with `--scene-model`:
 | --- | --- |
 | `molmospace_scene` | Configured MolmoSpaces scene |
 | `desk` | Local desk scene |
-| `rls` | Scanned Robot Living Studio with light wood ground |
+| `rls` | Robot Living Studio with seven kitchen mechanisms and 19 movable items including two swivel chairs |
 | `rls2` | Original RLS scans with only the fridge and microwave replaced by openable assets |
 
 Use `--headless` for server execution and `--help` for all launcher options.
 
-For `rls` and `rls2`, build their assets once before launching:
+The `rls` scene includes its geometry, collisions and textures. Run the following
+command in the simulation environment.
 
 ```bash
-scripts/build_rls_scenes.sh --source-root ~/work/rls-digital-twin
+python src/autolife_simulation/scripts/start_autolife_simulation.py --scene-model rls
 ```
 
-See [RLS scene documentation](src/autolife_simulation/RLS.md) for appliance
-replacement bounds, interaction, and physics validation. Both variants retain
-the original scanned room and furniture, with shared light wood ground.
+Only the legacy `rls2` scene needs the scan build step. Run
+`scripts/build_rls_scenes.sh --variant rls2 --source-root ~/work/rls-digital-twin`
+for that scene. See the [RLS guide](src/autolife_simulation/RLS.md) for Windows
+startup, joint directions and physics checks.
 
 ### 2. Start ROS 2 controllers
 

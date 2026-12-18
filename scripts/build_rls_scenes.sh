@@ -9,6 +9,8 @@ while [[ $# -gt 0 ]]; do
         --variant) variant="$2"; shift 2 ;;
         -h|--help)
             echo "Usage: scripts/build_rls_scenes.sh [--source-root PATH] [--variant all|rls|rls2]"
+            echo "Legacy scan importer. --variant rls imports the raw scan for comparison only."
+            echo "The launcher uses the bundled rls_studio for --scene-model rls."
             echo "Run after sourcing scripts/activate_autolife_sim.sh."
             exit 0 ;;
         *) echo "Unknown argument: $1" >&2; exit 2 ;;

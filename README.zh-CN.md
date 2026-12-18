@@ -12,7 +12,7 @@
 </p>
 
 Autolife_Sim 是 Autolife 机器人的 ROS 2 + Isaac Sim 仿真工作空间。它可以把
-机器人加载到 MolmoSpaces、RLS 扫描场景（可替换为可开门设备），以及最小桌面场景中，并将仿真关节和
+机器人加载到 MolmoSpaces、新版 RLS 交互场景、旧版 RLS 扫描场景，以及最小桌面场景中，并将仿真关节和
 传感器连接到 ROS 2 controllers、RViz，以及可选的 Autolife-Planning。
 
 ## 主要功能
@@ -118,19 +118,19 @@ python src/autolife_simulation/scripts/start_autolife_simulation.py \
 | --- | --- |
 | `molmospace_scene` | 配置的 MolmoSpaces 场景 |
 | `desk` | 本地桌面场景 |
-| `rls` | 原始 Robot Living Studio 扫描场景，使用浅色木地面 |
+| `rls` | 新版 Robot Living Studio，含 7 个厨房交互机构和 19 件可移动家具，其中两把为转椅 |
 | `rls2` | 原始 RLS 扫描场景，仅替换为可开门冰箱和微波炉 |
 
 服务器运行时可加 `--headless`；完整参数见 `--help`。
 
-首次使用 `rls` 或 `rls2` 前，在仿真环境中生成资产：
+新版 `rls` 已包含场景、碰撞体和贴图。可直接在仿真环境中运行以下命令。
 
 ```bash
-scripts/build_rls_scenes.sh --source-root ~/work/rls-digital-twin
+python src/autolife_simulation/scripts/start_autolife_simulation.py --scene-model rls
 ```
 
-两种场景均保留原始扫描房间和家具，并使用相同的浅色木地面；`rls2` 仅移除旧冰箱和微波炉的
-扫描三角面及碰撞，并在原位置放置可开门资产。详情见 [RLS 场景文档](src/autolife_simulation/RLS.md)。
+只有旧版 `rls2` 需要先运行 `scripts/build_rls_scenes.sh --variant rls2 --source-root ~/work/rls-digital-twin`。
+关节方向、Windows 启动步骤和物理验证方法见 [RLS 场景文档](src/autolife_simulation/RLS.md)。
 
 ### 2. 启动 ROS 2 controllers
 

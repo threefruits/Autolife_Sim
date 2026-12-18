@@ -307,8 +307,8 @@ def _parse_args() -> argparse.Namespace:
         default=MOLMOSPACE_SCENE_MODEL,
         help=(
             "'molmospace_scene' for the pinned furnished "
-            "home, 'desk' for a single table, 'rls' for the Gazebo scans, "
-            "or 'rls2' for the same scans with an openable fridge and microwave."
+            "home, 'desk' for a single table, 'rls' for the interactive studio, "
+            "or 'rls2' for the legacy scans with an openable fridge and microwave."
         ),
     )
     parser.add_argument(
@@ -482,7 +482,12 @@ def _resolve_molmospace_scene_usd(config: dict, asset_root: Path) -> Path:
         / scene["entrypoint"]
     )
     if not scene_usd.is_file():
-        if config["scene_model"] in {"rls", "rls2"}:
+        if config["scene_model"] == "rls":
+            raise FileNotFoundError(
+                f"Missing bundled RLS stage {scene_usd}. Restore scenes/local/rls_studio "
+                "or see src/autolife_simulation/RLS.md to export it from Blender."
+            )
+        if config["scene_model"] == "rls2":
             raise FileNotFoundError(
                 f"RLS scene has not been built: {scene_usd}\n"
                 "Build it with: scripts/build_rls_scenes.sh "
@@ -579,6 +584,13 @@ def _enable_physx_ui_mouse_interaction(simulation_app, config: dict) -> bool:
     settings.set_bool(physx_bindings.SETTING_MOUSE_INTERACTION_ENABLED, True)
     settings.set_bool(physx_bindings.SETTING_MOUSE_GRAB, True)
     settings.set_bool(physx_bindings.SETTING_MOUSE_GRAB_WITH_FORCE, True)
+    if "mouse_grab_ignore_invisible" in interaction_config:
+        # Studio grab handles use invisible collider prims. Isaac 5.1 spells
+        # the constant INVISBLE in the Python bindings.
+        settings.set_bool(
+            physx_bindings.SETTING_MOUSE_GRAB_IGNORE_INVISBLE,
+            interaction_config["mouse_grab_ignore_invisible"],
+        )
     settings.set_float(physx_bindings.SETTING_MOUSE_PICKING_FORCE, picking_force)
     _emit(
         "Enabled omni.physx.ui viewport interaction: "
@@ -693,7 +705,7 @@ def _stabilize_autolife_mouse_interaction(
 class _MouseDragBasePoseRetargeter:
     """Treat Shift+left-drag as a base teach operation instead of a disturbance."""
 
-    def __init__(self, root_joint_path: str):
+    def __init__(self, root_joint_path: str, simulation_context):
         import carb.input
         import omni.appwindow
         import numpy as np
@@ -703,6 +715,7 @@ class _MouseDragBasePoseRetargeter:
         if app_window is None:
             raise RuntimeError("Cannot initialize robot mouse retargeting without an app window")
 
+        self._context = simulation_context
         self._carb_input = carb.input
         self._input = carb.input.acquire_input_interface()
         self._keyboard = app_window.get_keyboard()
@@ -715,11 +728,29 @@ class _MouseDragBasePoseRetargeter:
             name="autolife_mouse_retarget",
             reset_xform_properties=False,
         )
-        self._robot.initialize()
-        self._joint_indices = np.asarray(
-            [self._robot.get_dof_index(name) for name in BASE_JOINT_NAMES],
-            dtype=np.int32,
-        )
+        self._joint_indices = None
+
+    def _ensure_physics_ready(self) -> bool:
+        # Stop invalidates Isaac's articulation view. Play recreates the global
+        # simulation view, but this standalone robot must be bound to it again.
+        if not self._context.is_playing() or self._context.physics_sim_view is None:
+            self._was_dragging = False
+            self._last_targets = None
+            return False
+        if not self._robot.handles_initialized:
+            self._was_dragging = False
+            self._last_targets = None
+            self._joint_indices = None
+            self._robot.initialize()
+            if not self._robot.handles_initialized:
+                return False
+        if self._joint_indices is None:
+            self._joint_indices = self._np.asarray(
+                [self._robot.get_dof_index(name) for name in BASE_JOINT_NAMES],
+                dtype=self._np.int32,
+            )
+            _emit("Robot base drag ready for current physics simulation")
+        return True
 
     def _capture_current_base_target(self):
         from isaacsim.core.utils.types import ArticulationAction
@@ -741,6 +772,8 @@ class _MouseDragBasePoseRetargeter:
         return positions
 
     def update(self) -> None:
+        if not self._ensure_physics_ready():
+            return
         mouse_down = (
             self._input.get_mouse_value(
                 self._mouse, self._carb_input.MouseInput.LEFT_BUTTON
@@ -954,19 +987,13 @@ def _remove_incompatible_python_paths() -> tuple[str, ...]:
 
 def _assert_ros2_bridge_env() -> None:
     ros_distro = os.environ.get("ROS_DISTRO")
-    ld_library_path = os.environ.get("LD_LIBRARY_PATH", "")
-
-    conda_prefix = Path(sys.prefix)
+    library_var = "PATH" if sys.platform == "win32" else "LD_LIBRARY_PATH"
+    library_path = os.environ.get(library_var, "")
+    packages = Path(sys.prefix) / ("Lib" if sys.platform == "win32" else "lib")
+    if sys.platform != "win32":
+        packages /= f"python{sys.version_info.major}.{sys.version_info.minor}"
     internal_jazzy_lib = (
-        conda_prefix
-        / "lib"
-        / f"python{sys.version_info.major}.{sys.version_info.minor}"
-        / "site-packages"
-        / "isaacsim"
-        / "exts"
-        / "isaacsim.ros2.bridge"
-        / "jazzy"
-        / "lib"
+        packages / "site-packages" / "isaacsim" / "exts" / "isaacsim.ros2.bridge" / "jazzy" / "lib"
     )
 
     if ros_distro and not os.environ.get("RMW_IMPLEMENTATION"):
@@ -978,10 +1005,10 @@ def _assert_ros2_bridge_env() -> None:
     if ros_distro == "jazzy" and internal_jazzy_lib.is_dir():
         library_entries = [
             path
-            for path in ld_library_path.split(os.pathsep)
+            for path in library_path.split(os.pathsep)
             if path and path != str(internal_jazzy_lib)
         ]
-        os.environ["LD_LIBRARY_PATH"] = os.pathsep.join(
+        os.environ[library_var] = os.pathsep.join(
             [str(internal_jazzy_lib), *library_entries]
         )
         removed_paths = _remove_incompatible_python_paths()
@@ -997,7 +1024,7 @@ def _assert_ros2_bridge_env() -> None:
         internal_lib = internal_jazzy_lib if ros_distro == "jazzy" else None
         if internal_lib is not None:
             expected_paths.append(str(internal_lib))
-        if any(path in ld_library_path for path in expected_paths):
+        if any(path in library_path for path in expected_paths):
             return
 
     raise RuntimeError(
@@ -1522,6 +1549,16 @@ def _initialize_ros2_sensor_outputs(
         _emit(f"Initialized ROS2 sensor node {index}/{total}: {node_name}")
 
 
+def _platform_kit_options() -> dict:
+    """Use Direct3D 12 and avoid extension reloads in Windows pip installations."""
+    if sys.platform != "win32":
+        return {}
+    return {
+        "multi_gpu": False,
+        "extra_args": ["--/app/extensions/fsWatcherEnabled=false", "--/app/vulkan=false"],
+    }
+
+
 def _run_molmospace(args: argparse.Namespace) -> int:
     config = _load_molmospace_config(args.molmospace_config)
     if config["scene_model"] != args.scene_model:
@@ -1577,7 +1614,7 @@ def _run_molmospace(args: argparse.Namespace) -> int:
             f"Isaac Sim GUI experience override: {experience}"
         )
     simulation_app = SimulationApp(
-        {"headless": args.headless, "sync_loads": True},
+        {"headless": args.headless, "sync_loads": True, **_platform_kit_options()},
         experience="" if experience is None else str(experience),
     )
     simulation_context = None
@@ -1603,15 +1640,19 @@ def _run_molmospace(args: argparse.Namespace) -> int:
         # Do not resolve this symlink. Its relative payload paths are anchored
         # in the ResourceManager install view beside the installed objects.
         if not open_stage(str(scene_usd.expanduser().absolute())):
-            raise RuntimeError(f"Isaac Sim failed to open the MolmoSpaces stage: {scene_usd}")
+            raise RuntimeError(f"Isaac Sim failed to open the scene: {scene_usd}")
         while is_stage_loading():
             if not simulation_app.is_running():
-                raise RuntimeError("Isaac Sim stopped while opening the MolmoSpaces stage")
+                raise RuntimeError("Isaac Sim stopped while opening the scene")
             simulation_app.update()
 
         stage = get_current_stage()
         if stage is None:
-            raise RuntimeError(f"Isaac Sim did not open the MolmoSpaces stage: {scene_usd}")
+            raise RuntimeError(f"Isaac Sim did not open the scene: {scene_usd}")
+        if args.scene_model == "rls":
+            # Robot, sensors and runtime settings should survive in memory only.
+            # A viewport Save must leave the reusable room free of robot copies.
+            stage.SetEditTarget(stage.GetSessionLayer())
         if not args.headless and config.get("viewer_camera"):
             from isaacsim.core.utils.viewports import set_camera_view
 
@@ -1711,7 +1752,7 @@ def _run_molmospace(args: argparse.Namespace) -> int:
             and robot_mouse_config["enabled"]
             and robot_mouse_config["capture_base_target_during_drag"]
         ):
-            base_retargeter = _MouseDragBasePoseRetargeter(root_joint_path)
+            base_retargeter = _MouseDragBasePoseRetargeter(root_joint_path, simulation_context)
             _emit(
                 "Enabled manual robot base teach mode: Shift+left-drag updates "
                 "the base target and release holds the new pose"
@@ -1720,10 +1761,13 @@ def _run_molmospace(args: argparse.Namespace) -> int:
         step = 0
         try:
             while simulation_app.is_running() and (args.steps < 0 or step < args.steps):
-                simulation_context.step(render=not args.headless)
+                # In headless runs the ROS camera and LiDAR writers still need RTX frames.
+                simulation_context.step(render=not args.headless or bool(deferred_sensor_nodes))
                 if base_retargeter is not None:
                     base_retargeter.update()
                 step += 1
+            if args.steps >= 0:
+                _emit(f"Completed {step} simulation steps for {args.scene_model}")
         except KeyboardInterrupt:
             _emit("Stopping simulation.")
     except Exception:
